@@ -20,6 +20,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
   <meta name="apple-mobile-web-app-title" content="RASM 360">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-192.png">
 
   <!-- ================= ICONS ================= -->
 
@@ -7323,6 +7325,24 @@ button.primary{
     .rasm360-menu-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 </style>
+
+<style id="rasm360-pwa-install-styles">
+#rasm360InstallPrompt{position:fixed;z-index:2147483000;left:16px;right:16px;bottom:18px;display:none;align-items:center;gap:12px;max-width:520px;margin:0 auto;padding:14px 16px;background:#fff;color:#172033;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.22);font:14px/1.4 Arial,sans-serif}
+#rasm360InstallPrompt.rasm-visible{display:flex}
+#rasm360InstallPrompt .rasm-install-copy{flex:1;min-width:0}
+#rasm360InstallPrompt strong{display:block;font-size:15px;margin-bottom:2px}
+#rasm360InstallPrompt button,#rasm360InstallHelp button{border:0;border-radius:9px;padding:10px 13px;font-weight:700;cursor:pointer}
+#rasm360InstallNow{background:#c90000;color:#fff;white-space:nowrap}
+#rasm360InstallDismiss{background:#f1f5f9;color:#334155;font-size:18px;padding:6px 10px}
+#rasm360InstallHelp{position:fixed;z-index:2147483001;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.6)}
+#rasm360InstallHelp.rasm-visible{display:flex}
+#rasm360InstallHelp .rasm-install-help-card{max-width:420px;width:100%;padding:22px;background:#fff;color:#172033;border-radius:16px;font:14px/1.6 Arial,sans-serif;box-shadow:0 15px 50px rgba(0,0,0,.3)}
+#rasm360InstallHelp h3{margin:0 0 12px;font-size:19px}
+#rasm360InstallHelp p{margin:10px 0}
+#rasm360InstallHelp button{background:#c90000;color:#fff;margin-top:8px}
+@media(max-width:480px){#rasm360InstallPrompt{left:10px;right:10px;bottom:10px;padding:12px}#rasm360InstallNow{padding:10px}}
+</style>
+
 </head>
 
 <body>
@@ -48153,95 +48173,6 @@ Printed on ${generated}
 
 
 
-
-
-
-<!-- RASM 360 — INSTALLABLE APP EXPERIENCE -->
-<style id="rasm360-install-experience-styles">
-#rasm360InstallPrompt{
-  position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));
-  transform:translate(-50%,18px);z-index:2147483647;
-  width:min(520px,calc(100vw - 28px));display:none;align-items:center;gap:12px;
-  padding:13px 14px;background:#fff;color:#111827;border:1px solid #dbe3ee;
-  border-radius:16px;box-shadow:0 16px 48px rgba(15,23,42,.24);
-  font:14px/1.4 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-  opacity:0;transition:opacity .22s ease,transform .22s ease;
-}
-#rasm360InstallPrompt.rasm-visible{display:flex;opacity:1;transform:translate(-50%,0)}
-#rasm360InstallPrompt .rasm-install-icon{width:46px;height:46px;flex:0 0 46px;border-radius:12px;object-fit:cover}
-#rasm360InstallPrompt .rasm-install-copy{min-width:0;flex:1}
-#rasm360InstallPrompt .rasm-install-copy strong{display:block;font-size:14px;font-weight:850;color:#111827}
-#rasm360InstallPrompt .rasm-install-copy span{display:block;margin-top:2px;font-size:12px;color:#64748b}
-#rasm360InstallNow{border:0;border-radius:10px;background:#c90000;color:#fff;padding:10px 14px;font-weight:800;cursor:pointer;white-space:nowrap}
-#rasm360InstallDismiss{border:0;background:transparent;color:#64748b;font-size:22px;line-height:1;padding:4px;cursor:pointer}
-#rasm360InstallHelp{position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.58)}
-#rasm360InstallHelp.rasm-visible{display:flex}
-#rasm360InstallHelp .rasm-install-help-card{width:min(420px,100%);padding:22px;background:#fff;border-radius:18px;box-shadow:0 20px 60px #0003;color:#111827;font:14px/1.55 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-#rasm360InstallHelp h3{font-size:18px;margin:0 0 9px}
-#rasm360InstallHelp p{margin:8px 0;color:#475569}
-#rasm360InstallHelp button{margin-top:12px;border:0;border-radius:9px;padding:10px 16px;background:#c90000;color:#fff;font-weight:800;cursor:pointer}
-@media(max-width:480px){#rasm360InstallPrompt{gap:9px;padding:11px}#rasm360InstallPrompt .rasm-install-icon{width:40px;height:40px;flex-basis:40px}#rasm360InstallNow{padding:9px 11px;font-size:12px}}
-@media (display-mode:standalone){#rasm360InstallPrompt{display:none!important}}
-</style>
-<div id="rasm360InstallPrompt" role="region" aria-label="Install RASM 360 app" aria-live="polite">
-  <img class="rasm-install-icon" src="./icons/icon-192.png" alt="RASM 360 app icon">
-  <div class="rasm-install-copy"><strong>Install RASM 360</strong><span>Get faster access from your home screen.</span></div>
-  <button id="rasm360InstallNow" type="button">Install</button>
-  <button id="rasm360InstallDismiss" type="button" aria-label="Dismiss install prompt">×</button>
-</div>
-<div id="rasm360InstallHelp" role="dialog" aria-modal="true" aria-labelledby="rasm360InstallHelpTitle">
-  <div class="rasm-install-help-card">
-    <h3 id="rasm360InstallHelpTitle">Add RASM 360 to your Home Screen</h3>
-    <p><b>iPhone or iPad:</b> Open this website in Safari, tap the Share button, choose <b>Add to Home Screen</b>, then tap <b>Add</b>.</p>
-    <p><b>Other browsers:</b> Open the browser menu and look for <b>Install app</b> or <b>Add to Home Screen</b>.</p>
-    <button type="button" id="rasm360InstallHelpClose">Got it</button>
-  </div>
-</div>
-<script id="rasm360-install-experience">
-(function(){
-  'use strict';
-  if(window.__RASM360_INSTALL_EXPERIENCE__) return;
-  window.__RASM360_INSTALL_EXPERIENCE__=true;
-  var deferredPrompt=null, promptBox, installBtn, dismissBtn, helpBox;
-  var dismissedKey='rasm360_install_prompt_dismissed_v1';
-  function standalone(){return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;}
-  function dismissed(){try{return localStorage.getItem(dismissedKey)==='1';}catch(_){return false;}}
-  function show(){if(!promptBox||standalone()||dismissed())return;promptBox.style.display='flex';requestAnimationFrame(function(){promptBox.classList.add('rasm-visible');});}
-  function hide(){if(!promptBox)return;promptBox.classList.remove('rasm-visible');setTimeout(function(){if(!promptBox.classList.contains('rasm-visible'))promptBox.style.display='none';},240);}
-  function showHelp(){if(helpBox)helpBox.classList.add('rasm-visible');}
-  function closeHelp(){if(helpBox)helpBox.classList.remove('rasm-visible');}
-  function init(){
-    promptBox=document.getElementById('rasm360InstallPrompt');
-    installBtn=document.getElementById('rasm360InstallNow');
-    dismissBtn=document.getElementById('rasm360InstallDismiss');
-    helpBox=document.getElementById('rasm360InstallHelp');
-    if(!promptBox||!installBtn)return;
-    installBtn.addEventListener('click',async function(){
-      if(!deferredPrompt){showHelp();return;}
-      deferredPrompt.prompt();
-      try{await deferredPrompt.userChoice;}catch(_){}
-      deferredPrompt=null;hide();
-    });
-    dismissBtn.addEventListener('click',function(){hide();try{localStorage.setItem(dismissedKey,'1');}catch(_){}});
-    var close=document.getElementById('rasm360InstallHelpClose');
-    if(close)close.addEventListener('click',closeHelp);
-    if(helpBox)helpBox.addEventListener('click',function(e){if(e.target===helpBox)closeHelp();});
-    if(standalone())return;
-    // iOS Safari does not emit beforeinstallprompt; show platform-specific guidance.
-    var ua=navigator.userAgent||'';
-    var isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-    var isSafari=/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
-    if(isIOS&&isSafari){setTimeout(show,1800);return;}
-    if(!('serviceWorker' in navigator))return;
-    // Chromium browsers fire this only when their installability requirements are met.
-    window.addEventListener('beforeinstallprompt',function(e){
-      e.preventDefault();deferredPrompt=e;show();
-    });
-    window.addEventListener('appinstalled',function(){deferredPrompt=null;hide();});
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-})();
-</script>
 
 </body>
 
@@ -155471,6 +155402,62 @@ const rasmSmDb = getDatabase(getApp());
   // Re-apply package visibility after the app's initial session setup.
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>window.applyRolePermissions&&window.applyRolePermissions());
   else if(window.applyRolePermissions) window.applyRolePermissions();
+})();
+</script>
+
+
+<!-- RASM 360 PWA install prompt: placed at the end of the outer document. -->
+<div id="rasm360InstallPrompt" role="region" aria-label="Install RASM 360">
+  <div class="rasm-install-copy"><strong>Install RASM 360</strong><span>Open your school management system like an app.</span></div>
+  <button id="rasm360InstallNow" type="button">Install</button>
+  <button id="rasm360InstallDismiss" type="button" aria-label="Dismiss install prompt">×</button>
+</div>
+<div id="rasm360InstallHelp" role="dialog" aria-modal="true" aria-labelledby="rasm360InstallHelpTitle">
+  <div class="rasm-install-help-card">
+    <h3 id="rasm360InstallHelpTitle">Add RASM 360 to your Home Screen</h3>
+    <p><b>iPhone or iPad:</b> Open this website in Safari, tap the Share button, choose <b>Add to Home Screen</b>, then tap <b>Add</b>.</p>
+    <p><b>Other browsers:</b> Open the browser menu and look for <b>Install app</b> or <b>Add to Home Screen</b>.</p>
+    <button type="button" id="rasm360InstallHelpClose">Got it</button>
+  </div>
+</div>
+<script id="rasm360-install-experience">
+(function(){
+  'use strict';
+  if(window.__RASM360_INSTALL_EXPERIENCE__) return;
+  window.__RASM360_INSTALL_EXPERIENCE__=true;
+  var deferredPrompt=null, promptBox, installBtn, dismissBtn, helpBox;
+  var dismissedKey='rasm360_install_prompt_dismissed_v2';
+  function standalone(){return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;}
+  function dismissed(){try{return localStorage.getItem(dismissedKey)==='1';}catch(_){return false;}}
+  function show(){if(!promptBox||standalone()||dismissed())return;promptBox.classList.add('rasm-visible');}
+  function hide(){if(promptBox)promptBox.classList.remove('rasm-visible');}
+  function showHelp(){if(helpBox)helpBox.classList.add('rasm-visible');}
+  function closeHelp(){if(helpBox)helpBox.classList.remove('rasm-visible');}
+  function init(){
+    promptBox=document.getElementById('rasm360InstallPrompt');
+    installBtn=document.getElementById('rasm360InstallNow');
+    dismissBtn=document.getElementById('rasm360InstallDismiss');
+    helpBox=document.getElementById('rasm360InstallHelp');
+    if(!promptBox||!installBtn)return;
+    installBtn.addEventListener('click',async function(){
+      if(!deferredPrompt){showHelp();return;}
+      deferredPrompt.prompt();
+      try{await deferredPrompt.userChoice;}catch(_){}
+      deferredPrompt=null;hide();
+    });
+    if(dismissBtn)dismissBtn.addEventListener('click',function(){hide();try{localStorage.setItem(dismissedKey,'1');}catch(_){}});
+    var close=document.getElementById('rasm360InstallHelpClose');
+    if(close)close.addEventListener('click',closeHelp);
+    if(helpBox)helpBox.addEventListener('click',function(e){if(e.target===helpBox)closeHelp();});
+    if(standalone())return;
+    var ua=navigator.userAgent||'';
+    var isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    var isSafari=/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+    if(isIOS&&isSafari){setTimeout(show,1800);return;}
+    window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;show();});
+    window.addEventListener('appinstalled',function(){deferredPrompt=null;hide();});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
 
